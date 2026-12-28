@@ -1,19 +1,32 @@
-(* open Libx *)
-(* open Liby *)
+open Libx
+open Liby
 
-(* let x: Liby.data = Liby.data.D0;; *)
-let x: int = 1;;
-let x = 1;;
+(* module Q = struct *)
+(*     type data' = D0 | D1 *)
+(* end *)
+(* let x: Q.data' = D0 *)
+
+(* type data = D0 | D1 *)
+(* let x: data = D0 *)
+
+(* let x: int = 2;; *)
+(* let x: float = 2.0;; *)
+(* let x: int*int = 1,2;; *)
+
+let x': Liby.data = D0
+let x: int = 1
+let x = 1
+
 (* ;; used to ... *)
 (* ; used to combine expressions. this gives warning *)
 (* let y = 1;2;3;4;; *)
 
-(* somehow required to separate values *)
-(* somehow not required to separate values returned from evaluted functions ... compare printf *)
-();;
-1;;
-'.';;
-"";;
+(* (* somehow required to separate values *) *)
+(* (* somehow not required to separate values returned from evaluted functions ... compare printf *) *)
+(* ();; *)
+(* 1;; *)
+(* '.';; *)
+(* "";; *)
 
 let f:int->int = fun x -> x;;
 let f:int->int->int = fun x -> fun y -> x+y;;
