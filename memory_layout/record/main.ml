@@ -9,6 +9,9 @@ type r2a = {x: float} [@@unboxed]       (* r2a points to block [hdr.tag=253, fie
 type r3 = {x: int; y:int}               (* r3 points to block [hdr.tag=0,   field0/1=int] *)
 type r4 = {x: float; y:float}           (* r4 points to block [hdr.tag=254, field0/1=f64] *)
 
+(* error: record with more than 1 field can not be unboxed *)
+(* type r3a = {x: int; y:int} [@@unboxed] *)
+
 type r5 = {x: int; y:int; z:int}        (* r5 points to block [hdr.tag=0,   field0/1/2=int] *)
 type r6 = {x: float; y:float; z:float}  (* r6 points to block [hdr.tag=254, field0/1/2=f64] *)
 
