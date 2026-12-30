@@ -12,6 +12,13 @@ type t1 = int           (* alias, not tuple *)
 type t2 = int*int
 type t3 = int*int*int
 
+(* note: fst function must work with tuples, which have fields of different types in different order *)
+(* thus tuple cannot use double_array_tag optimization *)
+(* tuple knows it size -> number of fields *)
+(* each field is either immediate or pointer to block with own [hdr | field] *)
+(* record with all floats encodes this info in tag -> double_array_tag and puts f64 in fields *)
+(* the presence of any non-float field makes this optimization not possible *)
+
 (* union *)
 type u1 = X1 of int
 type u1i = X1 of int [@@unboxed]
